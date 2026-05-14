@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ASMS - Sistem Pengurusan Sekolah Lengkap. Platform inovatif untuk pengurusan sekolah di Malaysia.">
+    <meta name="keywords" content="sistem pengurusan sekolah, ASMS, pengurusan pendidikan, Malaysia">
+    <meta name="author" content="ASMS Team">
+    <meta property="og:title" content="ASMS | Sistem Pengurusan Sekolah Lengkap">
+    <meta property="og:description" content="Platform inovatif untuk pengurusan sekolah di Malaysia">
+    <meta property="og:type" content="website">
+    <title>ASMS | Sistem Pengurusan Sekolah Lengkap</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <style>
+        :root {
+            --sidebar: #b79a82; 
+            --sidebar-dark: #a08268;
+            --accent: #e74c3c;    
+            --bg: #f3f4f6;        
+            --text: #485e7e;      
+            --muted: #6b7280; 
+            --white: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+        /* Navigation */
+        .navbar {
+            background: var(--white);
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0; width: 100%; z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.95);
+        }
+
+        .nav-links { display: flex; gap: 5px; }
+        .nav-links a {
+            text-decoration: none; color: var(--text); font-weight: 600;
+            padding: 10px 15px; border-radius: 8px; transition: 0.3s; font-size: 14px;
+        }
+        .nav-links a.active { background: var(--sidebar); color: var(--white); }
+
+        /* General Styles */
+        section { padding: 100px 5% 60px; max-width: 1200px; margin: 0 auto; min-height: 100vh; }
+        .card { background: var(--white); padding: 30px; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 20px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid rgba(0,0,0,0.05); }
+        .section-title { text-align: center; font-size: 36px; font-weight: 800; margin-bottom: 10px; }
+        .section-subtitle { text-align: center; color: var(--muted); margin-bottom: 40px; }
+
+        /* Hero */
+        #home { display: flex; align-items: center; gap: 40px; flex-wrap: wrap; justify-content: center; }
+        .hero-content { flex: 1; min-width: 300px; }
+        .hero-content h1 { font-size: 48px; font-weight: 800; line-height: 1.2; margin-bottom: 20px; }
+        .hero-content span { color: var(--accent); }
+        .btn-main { background: linear-gradient(135deg, var(--accent), #c0392b); position: relative; overflow: hidden; padding: 15px 30px; border-radius: 12px; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 10px; transition: 0.3s; }
+        .btn-main::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); transition: left 0.5s; }
+        .btn-main:hover::before { left: 100%; }
+
+        /* Stats Grid */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 20px; margin-top: 30px; }
+        .stat-item { text-align: center; background: var(--sidebar); color: white; padding: 20px; border-radius: 15px; }
+        .stat-number { font-size: 28px; font-weight: 800; }
+
+        /* Features */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .feature-item { text-align: center; }
+        .feature-icon { font-size: 40px; color: var(--sidebar); margin-bottom: 15px; }
+
+        /* Team */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+        .team-card { text-align: center; padding: 20px; }
+        .avatar { width: 80px; height: 80px; background: var(--sidebar-dark); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-size: 24px; font-weight: 700; }
+
+        /* FAQ */
+        .faq-item { border-bottom: 1px solid #eee; padding: 15px 0; cursor: pointer; }
+        .faq-question { font-weight: 700; display: flex; justify-content: space-between; }
+        .faq-answer { display: none; padding-top: 10px; color: var(--muted); }
+        .faq-item.active .faq-answer { display: block; }
+
+        /* Contact */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .form-control { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; }
+
+        /* Performance Optimizations */
+        .card { will-change: transform; }
+        .hero-content { will-change: transform; }
+
+        /* Enhanced Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .animate-fadeInUp { animation: fadeInUp 0.8s ease-out; }
+        .animate-slideInLeft { animation: slideInLeft 0.8s ease-out; }
+        .animate-pulse { animation: pulse 2s infinite; }
+
+        /* Loading States */
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: loading 1.5s infinite;
+        }
+        
+        @keyframes loading {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* Focus States for Accessibility */
+        .btn-main:focus,
+        .nav-links a:focus,
+        .form-control:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Enhanced Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--text);
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-toggle { display: block; }
+            .nav-links { 
+                display: none; 
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            }
+            
+            .nav-links.active { display: flex; }
+        }
+
+        /* Footer Styles */
+        footer {
+            text-align: center; 
+            padding: 30px; 
+            background: #fff; 
+            border-top: 1px solid #ddd;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-grid { grid-template-columns: 1fr; }
+            .navbar { flex-direction: column; padding: 10px; }
+            .hero-content { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-section">
+            <img src="Gambar/logo_sekolah-removebg-preview.png" alt="Logo Sekolah" style="height:40px;" loading="lazy">
+            <img src="Gambar/logo_asms-removebg-preview.png" alt="Logo ASMS" style="height:40px;" loading="lazy">
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <nav class="nav-links">
+            <a href="#home" class="nav-item active" aria-current="page">Laman Utama</a>
+            <a href="#tentang" class="nav-item">Tentang</a>
+            <a href="#pasukan" class="nav-item">Pasukan</a>
+            <a href="#faq" class="nav-item">FAQ</a>
+            <a href="#hubungi" class="nav-item">Hubungi</a>
+        </nav>
+        <a href="login.php" class="btn-main" style="padding: 8px 15px; font-size: 14px;">LOG MASUK</a>
+    </header>
+
+    <main>
+        <section id="home" aria-labelledby="hero-title">
+            <div class="hero-content animate-fadeInUp">
+                <h1 id="hero-title">SISTEM <span>PENGURUSAN</span> SEKOLAH</h1>
+                <div class="card">
+                    <p>Sistem Pengurusan Sekolah (ASMS) mempermudahkan pengurusan data, menjejak prestasi akademik, dan meningkatkan komunikasi antara pihak sekolah dan guru.</p>
+                </div>
+                <a href="login.php" class="btn-main animate-pulse"><i class="fa-solid fa-right-to-bracket"></i> MULA SEKARANG</a>
+                
+            </div>
+            <div style="flex: 1; text-align: center;" class="animate-slideInLeft">
+                <img src="Gambar/dashboard_ilustration.png" alt="Illustrasi Dashboard ASMS" style="max-width: 100%; height: auto;" loading="lazy">
+            </div>
+        </section>
+
+        <section id="tentang" aria-labelledby="tentang-title">
+            <h2 id="tentang-title" class="section-title">Tentang ASMS</h2>
+            <p class="section-subtitle">Platform inovatif yang direka untuk merevolusikan pengurusan sekolah di Malaysia.</p>
+        
+        <div class="grid-3">
+            <div class="card feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h3>Pendidikan Digital</h3>
+                <p>Membawa transformasi digital ke pengurusan sekolah dengan teknologi moden.</p>
+            </div>
+            <div class="card feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3>Keselamatan Data</h3>
+                <p>Perlindungan data canggih dengan enkripsi dan langkah keselamatan berlapis.</p>
+            </div>
+            <div class="card feature-item">
+                <div class="feature-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                <h3>Akses Mudah Alih</h3>
+                <p>Akses sistem dari mana-mana peranti dengan reka bentuk responsif.</p>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 40px; background: var(--sidebar); color: white;">
+            <h2 style="text-align:center; margin-bottom:20px;">Misi & Visi Kami</h2>
+            <div class="grid-3" style="color: white;">
+                <div>
+                    <h4>Misi</h4>
+                    <p>Menyediakan platform pengurusan yang inovatif, efisien, dan mudah digunakan.</p>
+                </div>
+                <div>
+                    <h4>Visi</h4>
+                    <p>Menjadi sistem pengurusan sekolah pilihan utama di Malaysia.</p>
+                </div>
+                <div>
+                    <h4>Nilai</h4>
+                    <p>Inovasi, integriti, kecemerlangan, dan komitmen terhadap pendidikan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pasukan" aria-labelledby="pasukan-title">
+        <h2 id="pasukan-title" class="section-title">Pasukan Kami</h2>
+        <p class="section-subtitle">Didedikasi untuk menyediakan penyelesaian terbaik untuk sekolah anda.</p>
+        <div class="team-grid">
+            <div class="card team-card">
+                <div class="avatar">AK</div>
+                <h3>Ahmad Kamal</h3>
+                <p style="color: var(--sidebar); font-weight: bold;">Pengasas & CEO</p>
+                <p style="font-size: 13px;">Pakar dalam pengurusan pendidikan (15 tahun pengalaman).</p>
+            </div>
+            <div class="card team-card">
+                <div class="avatar">SN</div>
+                <h3>Siti Nor</h3>
+                <p style="color: var(--sidebar); font-weight: bold;">Pengarah Teknologi</p>
+                <p style="font-size: 13px;">Pakar dalam pembangunan sistem dan inovasi teknologi.</p>
+            </div>
+            <div class="card team-card">
+                <div class="avatar">MR</div>
+                <h3>Mohd Razif</h3>
+                <p style="color: var(--sidebar); font-weight: bold;">Ketua Produk</p>
+                <p style="font-size: 13px;">Fokus pada pengalaman pengguna (UX) yang mesra pengguna.</p>
+            </div>
+            <div class="card team-card">
+                <div class="avatar">NA</div>
+                <h3>Nur Aina</h3>
+                <p style="color: var(--sidebar); font-weight: bold;">Ketua Operasi</p>
+                <p style="font-size: 13px;">Memastikan kelancaran perkhidmatan kepada pelanggan.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title" class="section-title">Soalan Lazim (FAQ)</h2>
+        <div class="card" role="region" aria-label="Soalan-soalan lazim">
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">Apa itu ASMS? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">ASMS (Administrative School Management System) adalah sistem pengurusan sekolah yang memudahkan pengurusan data dan RPH.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">Siapa yang boleh menggunakan ASMS? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">Admin, Pentadbir (Pengetua), dan Guru.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">Adakah ASMS percuma? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">Ya, ASMS adalah sistem percuma untuk membantu sekolah-sekolah di Malaysia.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFAQ(this)">
+                <div class="faq-question">Lupa kata laluan? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">Klik pautan "Lupa Kata Laluan" di halaman log masuk untuk menetapkan semula melalui emel.</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="hubungi" aria-labelledby="hubungi-title">
+        <h2 id="hubungi-title" class="section-title">Hubungi Kami</h2>
+        <div class="contact-grid">
+            <div class="card">
+                <h3 style="margin-bottom:20px;"><i class="fa-solid fa-map-location-dot"></i> Hubungan</h3>
+                <p><strong>Alamat:</strong> Level 15, Menara Teknologi, Jalan Teknologi, 50450 Kuala Lumpur.</p><br>
+                <p><strong>Telefon:</strong> +603-1234 5678</p>
+                <p><strong>Emel:</strong> support@asms.com</p><br>
+                <p><strong>Waktu Operasi:</strong> Isnin - Jumaat (9:00 AM - 6:00 PM)</p>
+                
+                <div style="margin-top:20px; font-size: 24px;">
+                    <i class="fa-brands fa-facebook" style="margin-right:15px; cursor:pointer;"></i>
+                    <i class="fa-brands fa-instagram" style="margin-right:15px; cursor:pointer;"></i>
+                    <i class="fa-brands fa-whatsapp" style="cursor:pointer;"></i>
+                </div>
+            </div>
+            <div class="card">
+                <form onsubmit="event.preventDefault(); alert('Mesej Berjaya Dihantar!');">
+                    <input type="text" placeholder="Nama Penuh" class="form-control" required>
+                    <input type="email" placeholder="Emel" class="form-control" required>
+                    <select class="form-control">
+                        <option>Pertanyaan Am</option>
+                        <option>Sokongan Teknikal</option>
+                        <option>Laporan Bug</option>
+                    </select>
+                    <textarea placeholder="Mesej Anda" class="form-control" rows="4" required></textarea>
+                    <button type="submit" class="btn-main" style="width:100%; border:none; justify-content:center;">Hantar Mesej</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 ASMS Sistem Pengurusan Sekolah. Hak Cipta Terpelihara.</p>
+            <div class="footer-links">
+                <a href="#">Dasar Privasi</a>
+                <a href="#">Terma Penggunaan</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Enhanced FAQ Toggle with smooth animation
+        function toggleFAQ(element) {
+            const isActive = element.classList.contains('active');
+            
+            // Close all other FAQ items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Toggle current item
+            if (!isActive) {
+                element.classList.add('active');
+            }
+        }
+        
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+        
+        // Animated Counter for Stats
+        function animateCounters() {
+            const counters = document.querySelectorAll('[data-count]');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-count'));
+                const increment = target / 100;
+                let current = 0;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.ceil(current).toLocaleString();
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target.toLocaleString() + '+';
+                    }
+                };
+                
+                updateCounter();
+            });
+        }
+        
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeInUp');
+                    
+                    // Trigger counter animation when stats section is visible
+                    if (entry.target.querySelector('.stat-number')) {
+                        animateCounters();
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observe elements for animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const animatedElements = document.querySelectorAll('.card, .feature-item, .team-card');
+            animatedElements.forEach(el => observer.observe(el));
+        });
+        
+        // Enhanced Scroll Spy with smooth behavior
+        let scrollTimeout;
+        window.addEventListener('scroll', () => {
+            if (scrollTimeout) {
+                window.cancelAnimationFrame(scrollTimeout);
+            }
+            
+            scrollTimeout = window.requestAnimationFrame(() => {
+                const sections = document.querySelectorAll('section');
+                const navItems = document.querySelectorAll('.nav-item');
+                
+                let current = '';
+                sections.forEach((section) => {
+                    const sectionTop = section.offsetTop - 100;
+                    if (window.pageYOffset >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navItems.forEach((item) => {
+                    item.classList.remove('active');
+                    item.removeAttribute('aria-current');
+                    if (item.getAttribute('href') === `#${current}`) {
+                        item.classList.add('active');
+                        item.setAttribute('aria-current', 'page');
+                    }
+                });
+            });
+        });
+        
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Close mobile menu if open
+                    const navLinks = document.querySelector('.nav-links');
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+        
+        // Form validation enhancement
+        document.querySelector('form')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const submitButton = this.querySelector('button[type="submit"]');
+            const originalText = submitButton.textContent;
+            
+            // Show loading state
+            submitButton.textContent = 'Menghantar...';
+            submitButton.disabled = true;
+            
+            // Simulate form submission
+            setTimeout(() => {
+                alert('Mesej Berjaya Dihantar!');
+                this.reset();
+                submitButton.textContent = originalText;
+                submitButton.disabled = false;
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

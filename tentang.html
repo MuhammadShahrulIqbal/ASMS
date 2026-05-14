@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ASMS | Tentang Kami</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --sidebar: #b79a82;   
+      --sidebar-dark: #a08268;
+      --accent: #e74c3c;    
+      --bg: #f3f4f6;        
+      --card: #ffffff;      
+      --text: #1f2937;      
+      --muted: #6b7280;     
+    }
+    *{box-sizing:border-box}
+    body{
+        margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+        background:var(--bg);color:var(--text);
+        line-height:1.6;
+    }
+    .navbar {
+        background: white;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+    .logo-section {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+    .logo-section img {
+        height: 40px;
+        width: auto;
+    }
+    .nav-links {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+    }
+    .nav-links a {
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 500;
+        font-size: 14px;
+        transition: color 0.3s;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+        color: var(--sidebar);
+    }
+    .login-btn {
+        background: var(--sidebar);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+    .login-btn:hover {
+        background: var(--sidebar-dark);
+    }
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 60px 20px;
+    }
+    .hero-section {
+        background: linear-gradient(135deg, var(--sidebar) 0%, var(--sidebar-dark) 100%);
+        border-radius: 20px;
+        padding: 80px 40px;
+        text-align: center;
+        color: white;
+        margin-bottom: 60px;
+        position: relative;
+        overflow: hidden;
+    }
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="10" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="10" cy="60" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="40" r="0.5" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+        opacity: 0.3;
+    }
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+    .hero-title {
+        font-size: 48px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        line-height: 1.2;
+    }
+    .hero-subtitle {
+        font-size: 20px;
+        opacity: 0.9;
+        max-width: 600px;
+        margin: 0 auto 30px;
+        line-height: 1.6;
+    }
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+    .stat-item {
+        text-align: center;
+    }
+    .stat-number {
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 5px;
+    }
+    .stat-label {
+        font-size: 14px;
+        opacity: 0.8;
+    }
+    .content-section {
+        margin-bottom: 60px;
+    }
+    .section-title {
+        font-size: 36px;
+        font-weight: 800;
+        color: var(--text);
+        margin-bottom: 20px;
+        text-align: center;
+    }
+    .section-subtitle {
+        font-size: 18px;
+        color: var(--muted);
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto 40px;
+    }
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+    .feature-card {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        text-align: center;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .feature-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+    .feature-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--sidebar), var(--sidebar-dark));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 32px;
+        color: white;
+    }
+    .feature-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 15px;
+    }
+    .feature-description {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.6;
+    }
+    .mission-section {
+        background: white;
+        border-radius: 20px;
+        padding: 50px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        margin-bottom: 60px;
+    }
+    .mission-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-top: 40px;
+    }
+    .mission-item {
+        text-align: center;
+    }
+    .mission-icon {
+        width: 60px;
+        height: 60px;
+        background: var(--sidebar);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 24px;
+        color: white;
+    }
+    .mission-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 10px;
+    }
+    .mission-text {
+        font-size: 15px;
+        color: var(--muted);
+        line-height: 1.6;
+    }
+    .team-section {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-top: 40px;
+    }
+    .team-member {
+        background: white;
+        border-radius: 16px;
+        padding: 30px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: transform 0.3s;
+    }
+    .team-member:hover {
+        transform: translateY(-5px);
+    }
+    .member-avatar {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, var(--sidebar), var(--sidebar-dark));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 20px;
+        font-size: 36px;
+        color: white;
+        font-weight: 700;
+    }
+    .member-name {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 5px;
+    }
+    .member-role {
+        font-size: 14px;
+        color: var(--sidebar);
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+    .member-bio {
+        font-size: 14px;
+        color: var(--muted);
+        line-height: 1.5;
+    }
+    .cta-section {
+        background: linear-gradient(135deg, var(--sidebar) 0%, var(--sidebar-dark) 100%);
+        border-radius: 20px;
+        padding: 60px 40px;
+        text-align: center;
+        color: white;
+        margin-bottom: 40px;
+    }
+    .cta-title {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 15px;
+    }
+    .cta-text {
+        font-size: 18px;
+        opacity: 0.9;
+        margin-bottom: 30px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .cta-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    .btn {
+        padding: 14px 28px;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 14px;
+        transition: 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    .btn-primary {
+        background: white;
+        color: var(--sidebar);
+    }
+    .btn-primary:hover {
+        background: #f3f4f6;
+        transform: translateY(-2px);
+    }
+    .btn-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+    }
+    .btn-secondary:hover {
+        background: rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo-section">
+      <img src="Gambar/logo_sekolah-removebg-preview.png" alt="School Logo">
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Laman Utama</a>
+      <a href="tentang.html" class="active">Tentang</a>
+      <a href="faq.html">FAQ</a>
+      <a href="hubungi.html">Hubungi</a>
+    </div>
+    <a href="login.php" class="login-btn">LOG MASUK</a>
+  </nav>
+
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Sistem Pengurusan Sekolah Termoden</h1>
+        <p class="hero-subtitle">ASMS adalah platform inovatif yang direka untuk merevolusikan pengurusan sekolah dengan teknologi terkini dan antara muka yang mesra pengguna.</p>
+        
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Sekolah Berdaftar</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">10,000+</div>
+            <div class="stat-label">Guru Aktif</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">50,000+</div>
+            <div class="stat-label">RPH Dicipta</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">99.9%</div>
+            <div class="stat-label">Uptime Sistem</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <div class="content-section">
+      <h2 class="section-title">Tentang ASMS</h2>
+      <p class="section-subtitle">Kami komited untuk menyediakan penyelesaian pengurusan sekolah yang berkesan dan mudah digunakan</p>
+      
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <h3 class="feature-title">Pendidikan Digital</h3>
+          <p class="feature-description">Membawa transformasi digital ke pengurusan sekolah dengan teknologi moden dan inovatif.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <h3 class="feature-title">Pengurusan Pengguna</h3>
+          <p class="feature-description">Sistem pengurusan pengguna yang komprehensif dengan peranan dan kebenaran yang fleksibel.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-chart-line"></i>
+          </div>
+          <h3 class="feature-title">Analisis Data</h3>
+          <p class="feature-description">Alat analisis data yang kuat untuk membantu membuat keputusan yang lebih baik.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <h3 class="feature-title">Keselamatan Data</h3>
+          <p class="feature-description">Perlindungan data yang canggih dengan enkripsi dan langkah keselamatan berlapis.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-mobile-screen"></i>
+          </div>
+          <h3 class="feature-title">Akses Mudah Alih</h3>
+          <p class="feature-description">Akses sistem dari mana-mana peranti dengan reka bentuk responsif yang mesra pengguna.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fa-solid fa-headset"></i>
+          </div>
+          <h3 class="feature-title">Sokongan 24/7</h3>
+          <p class="feature-description">Pasukan sokongan yang sentiasa sedia membantu anda sepanjang masa.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mission Section -->
+    <div class="mission-section">
+      <h2 class="section-title">Misi & Visi Kami</h2>
+      <p class="section-subtitle">Kami berusaha untuk meningkatkan kualiti pendidikan melalui teknologi</p>
+      
+      <div class="mission-grid">
+        <div class="mission-item">
+          <div class="mission-icon">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+          <h3 class="mission-title">Misi</h3>
+          <p class="mission-text">Menyediakan platform pengurusan sekolah yang inovatif, efisien, dan mudah digunakan untuk meningkatkan kualiti pendidikan di Malaysia.</p>
+        </div>
+        
+        <div class="mission-item">
+          <div class="mission-icon">
+            <i class="fa-solid fa-eye"></i>
+          </div>
+          <h3 class="mission-title">Visi</h3>
+          <p class="mission-text">Menjadi sistem pengurusan sekolah pilihan utama di Malaysia dengan membawa transformasi digital ke sektor pendidikan.</p>
+        </div>
+        
+        <div class="mission-item">
+          <div class="mission-icon">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <h3 class="mission-title">Nilai</h3>
+          <p class="mission-text">Inovasi, integriti, kecemerlangan, dan komitmen terhadap pendidikan adalah nilai teras kami.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team Section -->
+    <div class="team-section">
+      <h2 class="section-title">Pasukan Kami</h2>
+      <p class="section-subtitle">Didedikasi untuk menyediakan penyelesaian terbaik untuk sekolah anda</p>
+      
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="member-avatar">AK</div>
+          <h3 class="member-name">Ahmad Kamal</h3>
+          <p class="member-role">Pengasas & CEO</p>
+          <p class="member-bio">Pakar dalam pengurusan pendidikan dengan pengalaman lebih 15 tahun dalam sektor teknologi pendidikan.</p>
+        </div>
+        
+        <div class="team-member">
+          <div class="member-avatar">SN</div>
+          <h3 class="member-name">Siti Nor</h3>
+          <p class="member-role">Pengarah Teknologi</p>
+          <p class="member-bio">Pakar dalam pembangunan sistem dan inovasi teknologi untuk penyelesaian pendidikan.</p>
+        </div>
+        
+        <div class="team-member">
+          <div class="member-avatar">MR</div>
+          <h3 class="member-name">Mohd Razif</h3>
+          <p class="member-role">Ketua Produk</p>
+          <p class="member-bio">Fokus pada pengalaman pengguna dan pembangunan produk yang mesra pengguna.</p>
+        </div>
+        
+        <div class="team-member">
+          <div class="member-avatar">NA</div>
+          <h3 class="member-name">Nur Aina</h3>
+          <p class="member-role">Ketua Operasi</p>
+          <p class="member-bio">Mengurus operasi harian dan memastikan kelancaran perkhidmatan kepada pelanggan.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Section -->
+    <div class="cta-section">
+      <h2 class="cta-title">Sedia untuk Meningkatkan Pengurusan Sekolah Anda?</h2>
+      <p class="cta-text">Bergabung dengan ribuan sekolah yang telah mempercayai ASMS untuk pengurusan yang lebih baik</p>
+      <div class="cta-buttons">
+        <a href="login.php" class="btn btn-primary">
+          <i class="fa-solid fa-rocket"></i>
+          Mulakan Sekarang
+        </a>
+        <a href="hubungi.html" class="btn btn-secondary">
+          <i class="fa-solid fa-message"></i>
+          Hubungi Kami
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Add smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
